@@ -1,29 +1,27 @@
+This is the mod SupaHot for Quake 2 
 
-This is the complete source code for Quake 2, version 3.19, buildable with
-visual C++ 6.0.  The linux version should be buildable, but we haven't
-tested it for the release.
+Changes Added: 
+-Edits to the movement engine (new movement abilities): 
+    - Added a forward dash
+    - Added a backward dash
+    - Added a Super Jump 
+    - Added a Side Dash 
+    - Added a super jump 
+-Third person camera via Chase cam 
+-Retheming of the Weapons Engine
+    - Made the pistol have a lowered bullet speed 
+    - Made the BFG have a higher blast speed 
+    - Made the Shotgun shoot more rounds 
+    - Made the Railgun have increased kickback/knockback
+    - Made the machine gun have your screen shake, shoots less rounds, and increased the damage
+    - Made the Super Shotgun Useless
+    - Made the chain gun have an increased spread 
+    - Made the Grenade Launcher have increased bouncyness when hitting the floor 
+    - Made the rocket launcher do no damage 
+    - Made the hyperblaster to crash the game
+-Made the game more like Superhot by making the enemies movement relative to the player speed (enemies won't move unless you do) 
 
-The code is all licensed under the terms of the GPL (gnu public license).  
-You should read the entire license, but the gist of it is that you can do 
-anything you want with the code, including sell your new version.  The catch 
-is that if you distribute new binary versions, you are required to make the 
-entire source code available for free to everyone.
-
-The primary intent of this release is for entertainment and educational 
-purposes, but the GPL does allow commercial exploitation if you obey the 
-full license.  If you want to do something commercial and you just can't bear 
-to have your source changes released, we could still negotiate a separate 
-license agreement (for $$$), but I would encourage you to just live with the 
-GPL.
-
-All of the Q2 data files remain copyrighted and licensed under the 
-original terms, so you cannot redistribute data from the original game, but if 
-you do a true total conversion, you can create a standalone game based on 
-this code.
-
-Thanks to Robert Duffy for doing the grunt work of building this release.
-
-John Carmack
-Id Software
-
-
+How to install mod:
+- Download the mod folder
+- Extract the mod folder to BaseQ2
+- Set the launch options to be +set game <mod folder name>
