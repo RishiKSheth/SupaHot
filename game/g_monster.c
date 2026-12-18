@@ -418,7 +418,16 @@ void M_MoveFrame (edict_t *self)
 
 void monster_think (edict_t *self)
 {
+	//IT WORKS 
+	edict_t* player = &g_edicts[1];
+	float xyspeed = sqrt(player->velocity[0] * player->velocity[0] + player->velocity[1] * player->velocity[1]);
+	self->monsterinfo.scale = xyspeed / 400.0; // Scale the monster's speed based on the player's XY speed
+
+	//gi.dprintf("player->client->ps.pmove.velocity[2]: %f\n", player->client->ps.pmove.velocity[2]);
+	
+
 	M_MoveFrame (self);
+	
 	if (self->linkcount != self->monsterinfo.linkcount)
 	{
 		self->monsterinfo.linkcount = self->linkcount;
@@ -427,6 +436,7 @@ void monster_think (edict_t *self)
 	M_CatagorizePosition (self);
 	M_WorldEffects (self);
 	M_SetEffects (self);
+	self->speed = player->client->ps.pmove.velocity[2];
 }
 
 
