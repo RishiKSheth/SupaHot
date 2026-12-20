@@ -421,8 +421,18 @@ void monster_think (edict_t *self)
 	//IT WORKS 
 	edict_t* player = &g_edicts[1];
 	float xyspeed = sqrt(player->velocity[0] * player->velocity[0] + player->velocity[1] * player->velocity[1]);
-	self->monsterinfo.scale = xyspeed / 400.0; // Scale the monster's speed based on the player's XY speed
-
+	if (xyspeed <= 0) {
+		self->monsterinfo.scale = 0; // If the player's XY speed is zero, set the monster's scale to zero	
+		self->speed = 0; // If the player's XY speed is zero, set the monster's speed to zero
+		self->velocity[2] = 0; // If the player's XY speed is zero, set the monster's vertical velocity to zero
+		self->nextthink = level.time + FRAMETIME; // Schedule the next think for the monster
+		self->monsterinfo.aiflags |= AI_HOLD_FRAME; // Hold the monster's current frame
+	}
+	else {
+		self->monsterinfo.scale = xyspeed / 400.0; // Scale the monster's speed based on the player's XY speed
+		self->monsterinfo.aiflags &= ~AI_HOLD_FRAME; // Allow the monster to animate normally
+	}
+	
 	//gi.dprintf("player->client->ps.pmove.velocity[2]: %f\n", player->client->ps.pmove.velocity[2]);
 	
 
